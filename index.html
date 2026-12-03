@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michelle B. Gianan | Portfolio</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;}
+        html {scroll-behavior:smooth;}
+        body {
+            font-family:'Segoe UI', 'Helvetica Neue', sans-serif;
+            line-height:1.8;
+            color:#1f2937;
+            background:linear-gradient(135deg,#f0f4ff 0%,#f5f0ff 50%,#fdf4ff 100%);
+            min-height:100vh;
+        }
+        a {text-decoration:none;color:inherit;transition:all 0.3s ease;}
+        ul {list-style:none;}
+        img {max-width:100%;height:auto;display:block;}
+        .container {max-width:1100px;margin:0 auto;padding:0 2rem;}
+
+        /* ===== HEADINGS ===== */
+        .section-title {
+            text-align:center;
+            font-size:2.1rem;
+            margin-bottom:2.5rem;
+            color:#3b5bdb;
+            position:relative;
+            letter-spacing:0.5px;
+        }
+        .section-title span {
+            background:linear-gradient(90deg,#3b5bdb,#7c3aed);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .section-title::after {
+            content:'';
+            display:block;
+            width:70px;
+            height:4px;
+            background:linear-gradient(90deg,#638aff,#a78bfa);
+            margin:0.6rem auto 0;
+            border-radius:3px;
+        }
+        .section-desc {
+            text-align:center;
+            color:#6b7280;
+            margin-bottom:2.5rem;
+            font-size:1.05rem;
+        }
+
+        /* ===== CARDS ===== */
+        .content-card {
+            background:rgba(255,255,255,0.85);
+            backdrop-filter:blur(10px);
+            padding:2.8rem;
+            border-radius:20px;
+            box-shadow:0 8px 32px rgba(99,102,241,0.12);
+            max-width:800px;
+            margin:0 auto;
+            border:1px solid rgba(167,139,250,0.15);
+            transition:transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .content-card:hover {
+            transform:translateY(-3px);
+            box-shadow:0 12px 40px rgba(124,58,237,0.15);
+        }
+        .content-card p {margin-bottom:1.2rem;color:#374151;font-size:1.05rem;}
+        .content-card p:last-child {margin-bottom:0;}
+        .content-card ul {text-align:left;line-height:2;}
+        .content-card ul li {margin-bottom:0.5rem;}
+        .content-card strong {color:#4f46e5;}
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background:rgba(255,255,255,0.8);
+            backdrop-filter:blur(12px);
+            padding:1.3rem 0;
+            position:sticky;
+            top:0;
+            z-index:100;
+            box-shadow:0 2px 20px rgba(99,102,241,0.08);
+        }
+        .nav-container {
+            max-width:1100px;
+            margin:0 auto;
+            padding:0 2rem;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+        }
+        .nav-logo {
+            font-size:1.7rem;
+            font-weight:800;
+            background:linear-gradient(90deg,#3b5bdb,#7c3aed);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+            letter-spacing:0.8px;
+        }
+        .nav-links {display:flex;gap:1.8rem;flex-wrap:wrap;}
+        .nav-links a {
+            color:#4b5563;
+            font-weight:600;
+            padding:0.4rem 0.2rem;
+            border-bottom:2px solid transparent;
+            position:relative;
+        }
+        .nav-links a::after {
+            content:'';
+            position:absolute;
+            width:0;
+            height:2px;
+            bottom:-2px;
+            left:50%;
+            background:linear-gradient(90deg,#638aff,#a78bfa);
+            transition:all 0.3s ease;
+            transform:translateX(-50%);
+        }
+        .nav-links a:hover {color:#6d28d9;}
+        .nav-links a:hover::after {width:100%;}
+
+        /* ===== HERO ===== */
+        .hero {
+            padding:5rem 2rem;
+            background:linear-gradient(135deg,#e0e7ff 0%,#ede9fe 45%,#f3e8ff 100%);
+            min-height:92vh;
+            display:flex;
+            align-items:center;
+        }
+        .hero-container {
+            max-width:1100px;
+            margin:0 auto;
+            display:grid;
+            grid-template-columns:1fr 1.5fr;
+            gap:4rem;
+            align-items:center;
+        }
+        .hero-image {display:flex;justify-content:center;}
+        .profile-pic {
+            width:300px;
+            height:300px;
+            border-radius:50%;
+            object-fit:cover;
+            border:7px solid transparent;
+            background:linear-gradient(white,white) padding-box,
+                        linear-gradient(135deg,#638aff,#a78bfa,#c084fc) border-box;
+            box-shadow:0 12px 40px rgba(99,102,241,0.25);
+            transition:transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .profile-pic:hover {
+            transform:scale(1.03);
+        }
+        .hero-text h1 {
+            font-size:3rem;
+            margin-bottom:0.5rem;
+            color:#1e293b;
+        }
+        .hero-text h1 span {
+            background:linear-gradient(90deg,#3b5bdb,#7c3aed);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .hero-text h2 {
+            font-size:1.3rem;
+            color:#6366f1;
+            margin-bottom:1.2rem;
+            font-weight:500;
+        }
+        .hero-text p {
+            font-size:1.1rem;
+            color:#4b5563;
+            margin-bottom:2rem;
+            max-width:500px;
+        }
+        .btn-primary {
+            display:inline-block;
+            background:linear-gradient(90deg,#6366f1,#8b5cf6);
+            color:white;
+            padding:0.85rem 2.2rem;
+            border-radius:50px;
+            font-weight:600;
+            box-shadow:0 4px 15px rgba(99,102,241,0.3);
+        }
+        .btn-primary:hover {
+            transform:translateY(-2px);
+            box-shadow:0 6px 20px rgba(124,58,237,0.35);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {padding:5rem 2rem;}
+        .bg-alternate {background-color:rgba(255,255,255,0.4);}
+
+        /* ===== QUOTE ===== */
+        .quote-box {
+            background:linear-gradient(135deg,#eef2ff,#faf5ff);
+            border-left:4px solid #6366f1;
+            padding:2rem;
+            border-radius:12px;
+            text-align:center;
+        }
+        .quote-text {
+            font-size:1.4rem;
+            font-style:italic;
+            color:#374151;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background:#1f2937;
+            color:white;
+            text-align:center;
+            padding:2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:900px){
+            .hero-container {grid-template-columns:1fr;text-align:center;}
+            .hero-text {display:flex;flex-direction:column;align-items:center;}
+            .nav-links {gap:1rem;justify-content:center;margin-top:0.5rem;}
+        }
+        @media(max-width:600px){
+            .hero-text h1 {font-size:2rem;}
+            .profile-pic {width:220px;height:220px;}
+            .content-card {padding:1.8rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">Michelle</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About Me</a>
+                <a href="#journey">Journey</a>
+                <a href="#goals">Goals</a>
+                <a href="#learning">Learning</a>
+                <a href="#interests">Interests</a>
+                <a href="#quote">Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME / HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-image">
+                <img src="YOUR-PHOTO.jpg" alt="Michelle B. Gianan" class="profile-pic">
+            </div>
+            <div class="hero-text">
+                <h1>Hello, I'm <span>Michelle</span></h1>
+                <h2>Michelle B. Gianan — BSCS Student</h2>
+                <p>Welcome to my personal portfolio! I'm a Computer Science student passionate about learning programming, building projects, and exploring the world of technology.</p>
+                <a href="#about" class="btn-primary">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about">
+        <h2 class="section-title"><span>About Me</span> 👩‍💻</h2>
+        <p class="section-desc">Get to know me better</p>
+        <div class="content-card">
+            <p>Hi! I'm <strong>Michelle B. Gianan</strong>, a Bachelor of Science in Computer Science student. I am currently developing my skills in programming, web development, and problem-solving.</p>
+            <p>As a student, I enjoy learning new technologies and challenging myself through different programming activities and projects. Although I'm still learning, I believe that every mistake and challenge helps me improve.</p>
+            <p>My goal is to become a software developer and create digital solutions that are helpful, accessible, and user-friendly. I'm excited to keep learning and growing in this field.</p>
+        </div>
+    </section>
+
+    <!-- MY LEARNING JOURNEY -->
+    <section id="journey" class="bg-alternate">
+        <h2 class="section-title"><span>My Learning Journey</span> 📖</h2>
+        <p class="section-desc">How my CS journey began</p>
+        <div class="content-card">
+            <p>My journey in Computer Science began with simple curiosity. I was always amazed by how websites, apps, and software work behind the scenes — and I wanted to understand the logic that makes them run.</p>
+            <p>At first, everything felt new and sometimes overwhelming. Understanding how to structure code, remembering syntax rules, and figuring out why an error kept appearing in my work were real challenges. But every time I fixed a problem, I felt more confident and motivated to keep going.</p>
+            <p>From writing my very first line of code to building this website, every step has been a valuable experience. I've learned that programming is not just about typing — it's about thinking clearly, planning carefully, and being patient with yourself as you learn.</p>
+            <p>This portfolio represents where I am right now. It's not perfect, but it's mine — and I'm proud of every small step that got me here.</p>
+        </div>
+    </section>
+
+    <!-- MY GOALS -->
+    <section id="goals">
+        <h2 class="section-title"><span>My Goals</span> 🎯</h2>
+        <p class="section-desc">What I want to achieve</p>
+        <div class="content-card">
+            <p><strong>Short-term Goals:</strong></p>
+            <ul>
+                <li>✅ Master the fundamentals of HTML and CSS</li>
+                <li>Learn the basics of JavaScript to make websites interactive</li>
+                <li>Build more personal projects to practice my skills</li>
+                <li>Improve my problem-solving and logical thinking abilities</li>
+                <li>Complete my degree with dedication and hard work</li>
+            </ul>
+            <br>
+            <p><strong>Long-term Goals:</strong></p>
+            <ul>
+                <li>Become a professional software developer</li>
+                <li>Create applications that help solve real-world problems</li>
+                <li>Make technology more accessible to people in our community</li>
+                <li>Continue learning and growing throughout my career</li>
+                <li>Inspire other students — especially from our province — to pursue technology</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CURRENTLY LEARNING -->
+    <section id="learning" class="bg-alternate">
+        <h2 class="section-title"><span>Currently Learning</span> 📚</h2>
+        <p class="section-desc">What I'm studying right now</p>
+        <div class="content-card">
+            <p>Right now, I'm focusing on building a strong foundation in the core concepts of web development and programming:</p>
+            <ul>
+                <li><strong>HTML5</strong> — Semantic structure, accessibility, and best practices</li>
+                <li><strong>CSS3</strong> — Styling, layouts, responsive design, and organization</li>
+                <li><strong>JavaScript Basics</strong> — Variables, functions, events, and interactivity</li>
+                <li><strong>Git & GitHub</strong> — Version control and managing projects online</li>
+                <li><strong>Problem Solving</strong> — Breaking down problems and finding logical solutions</li>
+            </ul>
+            <p style="margin-top:1.5rem;">Next on my list: learning how to make websites fully responsive and accessible on all devices.</p>
+        </div>
+    </section>
+
+    <!-- MY INTERESTS -->
+    <section id="interests">
+        <h2 class="section-title"><span>My Interests</span> 💡</h2>
+        <p class="section-desc">Things I love and enjoy</p>
+        <div class="content-card">
+            <p><strong>💻 Coding & Technology</strong><br>
+            I love seeing how things are built. Whether it's a simple webpage or a complex application, I enjoy understanding how different parts connect and work together to create something useful.</p>
+
+            <p><strong>🎮 Gaming</strong><br>
+            Gaming has always been one of my favorite ways to relax. It also inspires me — wondering how game mechanics, user interfaces, and graphics are programmed and designed behind the scenes.</p>
+
+            <p><strong>📖 Learning New Things</strong><br>
+            I enjoy watching educational videos, reading articles, and exploring tutorials. Even outside school hours, I love discovering what else is possible in the world of technology.</p>
+
+            <p><strong>🤝 Helping Others</strong><br>
+            I find joy in sharing what I know. If a classmate needs help or someone wants to understand a simple concept, I'm always happy to explain and learn together.</p>
+        </div>
+    </section>
+
+    <!-- FAVORITE QUOTE -->
+    <section id="quote" class="bg-alternate">
+        <h2 class="section-title"><span>Favorite Quote</span> ✨</h2>
+        <p class="section-desc">What keeps me motivated</p>
+        <div class="content-card quote-box">
+            <p class="quote-text">"Everything is impossible if you believe it."</p>
+            <p style="margin-top:1.5rem;color:#6b7280;">This quote reminds me that our mindset shapes
